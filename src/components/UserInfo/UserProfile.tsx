@@ -4,6 +4,7 @@ import Tilt from "react-parallax-tilt";
 import { RepoType, SelectedUserType } from "../../types/input-types";
 import { useQuery } from "@tanstack/react-query";
 import { Repositories } from "../Repositories/Repositories";
+import { getUserRepos } from "../../api/github";
 
 type UserProfilePropsType = {
   userDetails: SelectedUserType;
@@ -17,13 +18,7 @@ export const UserProfile: React.FC<UserProfilePropsType> = ({ userDetails, openR
 
   const { data: repos, error: reposError } = useQuery<RepoType[]>({
     queryKey: ["repos", userDetails.login, page],
-    queryFn: async (): Promise<RepoType[]> => {
-      const response = await fetch(`https://api.github.com/users/${encodeURIComponent(userDetails.login)}/repos?per_page=30&page=${page}`);
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-      return await response.json();
-    },
+    queryFn: () => getUserRepos(userDetails.login, page),
     enabled: openRepo,
   });
 
@@ -58,7 +53,7 @@ export const UserProfile: React.FC<UserProfilePropsType> = ({ userDetails, openR
           </div>
         </div>
       </div>
-      {reposError && <h2 className="wrong">Something was wrong!</h2>}
+      {reposError && <h2 className="wrong">{reposError.message}</h2>}
       {openRepo && <Repositories data={repos || []} page={page} setPage={setPage} total={userDetails.public_repos} />}
     </div>
   );
