@@ -5,14 +5,14 @@ import searchIcon from "../../assets/search.svg";
 type HeaderPropsType = {
   searchTerm: string;
   setSearchTerm: (value: string) => void;
-  getUsers: () => void;
+  onSearch: () => void;
 };
 
-export const HeaderUp: React.FC<HeaderPropsType> = ({ searchTerm, setSearchTerm, getUsers }) => {
+export const HeaderUp: React.FC<HeaderPropsType> = ({ searchTerm, setSearchTerm, onSearch }) => {
   return (
     <div className={s.header}>
       <div className={s.searchContent}>
-        <a href="https://github.com/" target="blank">
+        <a href="https://github.com/" target="_blank" rel="noreferrer">
           <div className={s.logo}></div>
         </a>
         <div className={s.searchWrapper}>
@@ -24,18 +24,14 @@ export const HeaderUp: React.FC<HeaderPropsType> = ({ searchTerm, setSearchTerm,
               setSearchTerm(e.currentTarget.value);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && searchTerm.length > 2) {
-                getUsers();
+              if (e.key === "Enter") {
+                onSearch();
               }
             }}
           />
           <div
             className={s.searchBtn}
-            onClick={() => {
-              if (searchTerm.length > 2) {
-                getUsers();
-              }
-            }}
+            onClick={onSearch}
           >
             <img src={searchIcon} width={26} />
           </div>
