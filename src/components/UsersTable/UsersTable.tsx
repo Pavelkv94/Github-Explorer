@@ -7,19 +7,18 @@ import Paginator from "../Paginator/Paginator";
 type UsersTablePropsType = {
   users: UserResponseType;
   page: number;
+  totalPages: number;
   setPage: (page: number) => void;
-  getUsers: () => void;
   handleUserClick: (login: string) => void;
 };
 
-export const UsersTable: React.FC<UsersTablePropsType> = ({ users, page, setPage, handleUserClick }) => {
-  const totalPages = Math.ceil(users.total_count / 15);
+export const UsersTable: React.FC<UsersTablePropsType> = ({ users, page, totalPages, setPage, handleUserClick }) => {
 
   return users.total_count !== 0 ? (
     <>
       <div className={s.usersList}>
-        {users.items.map((user, i) => (
-          <UsersCell key={i} user={user} handleUserClick={handleUserClick} />
+        {users.items.map((user) => (
+          <UsersCell key={user.id} user={user} handleUserClick={handleUserClick} />
         ))}
       </div>
       <Paginator page={page} totalPages={totalPages} setPage={setPage} />
