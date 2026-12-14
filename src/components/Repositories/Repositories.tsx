@@ -8,7 +8,6 @@ type RepositoriesPropsType = {
   data: RepoType[];
   page: number;
   setPage: (value: number) => void;
-  getRepos: () => void;
   total: number;
 };
 export const Repositories: React.FC<RepositoriesPropsType> = ({ data, page, setPage, total }) => {
@@ -20,7 +19,7 @@ export const Repositories: React.FC<RepositoriesPropsType> = ({ data, page, setP
       <Paginator page={page} totalPages={totalPages} setPage={setPage} />
       <div className={s.repos}>
         {data.map((r: RepoType, i) => (
-          <Repo repo={r} key={i} index={(page - 1) * 30 + i + 1} />
+          <Repo repo={r} key={r.id} index={(page - 1) * 30 + i + 1} />
         ))}
       </div>
     </div>

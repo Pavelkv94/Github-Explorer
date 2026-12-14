@@ -70,7 +70,8 @@ export function Github({ setDataIsLoaded }: GitHubPropsType) {
     <div className={s.container}>
       <HeaderUp setSearchTerm={setSearchTerm} searchTerm={searchTerm} onSearch={search} />
       {users && <UsersTable users={users} page={page} totalPages={totalPages} setPage={setPage} handleUserClick={handleUserClick} />}
-      {currentUser && <UserProfile userDetails={currentUser} openRepo={openRepo} setOpenRepo={setOpenRepo} />}
+      {/* key: start each profile on repository page 1 */}
+      {currentUser && <UserProfile key={currentUser.login} userDetails={currentUser} openRepo={openRepo} setOpenRepo={setOpenRepo} />}
       {(usersError || userError) && <h2 className="wrong">Something was wrong!</h2>}
     </div>
   );
