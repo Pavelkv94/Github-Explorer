@@ -10,7 +10,7 @@ const Repo = ({ repo, index }: RepoPropsType) => {
     <div className={s.repo}>
       <div className={s.firstRow}>
         <p>{index}.</p>
-        <a href={repo.html_url} target="_blank">
+        <a href={repo.html_url} target="_blank" rel="noreferrer">
           {repo.name}
         </a>
       </div>
